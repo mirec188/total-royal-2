@@ -1,5 +1,24 @@
 'use strict';
 
+const helpModes = Array.from(document.querySelectorAll('[data-input]'));
+const otherMode = document.querySelector('.other-mode');
+const launch = document.querySelector('.launch');
+const preferred = window.tr2Touch ? 'touch' : 'keyboard';
+document.querySelector('[data-dialog="controls"] use').setAttribute('href', '#' + preferred);
+if (new URLSearchParams(location.search).has('touch')) launch.href = 'play/?touch=' + Number(window.tr2Touch);
+function showControls(mode) {
+  for (const button of helpModes) {
+    const active = button.dataset.input === mode;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+  }
+  otherMode.hidden = mode === preferred;
+  otherMode.href = 'play/?touch=' + Number(mode === 'touch');
+  otherMode.textContent = mode === 'touch' ? 'Hrať s dotykovým ovládaním' : 'Hrať s klávesnicou a myšou';
+}
+helpModes.forEach(button => button.addEventListener('click', () => showControls(button.dataset.input)));
+showControls(preferred);
+
 const gallery = document.querySelector('#gallery');
 const slides = Array.from(document.querySelectorAll('[data-shot]'));
 let current = 0;

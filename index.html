@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#040c19">
   <title>Total Royal 2 – Vesmírny súboj pre prehliadač a Mac</title>
-  <meta name="description" content="Pilotuj stíhačku v otvorenom vesmíre. Zbieraj artefakty, vyhni sa paľbe a získaj 10 fragov skôr ako súper. Hraj v prehliadači alebo si stiahni verziu pre Mac.">
+  <meta name="description" content="Pilotuj stíhačku v otvorenom vesmíre. Zbieraj artefakty, vyhni sa paľbe a získaj 10 fragov skôr ako súper. Hraj v prehliadači na mobile aj počítači alebo si stiahni verziu pre Mac.">
   <link rel="canonical" href="https://mirec188.github.io/total-royal-2/">
   <meta property="og:url" content="https://mirec188.github.io/total-royal-2/">
   <meta property="og:type" content="website">
@@ -17,14 +17,33 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="play/index.apple-touch-icon.png">
+  <link rel="manifest" href="game.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Total Royal 2">
   <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
   <link rel="preload" href="assets/orbit.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/launcher.css">
-  <script src="assets/launcher.js" defer></script>
+  <link rel="stylesheet" href="assets/launcher.css?v=3ad43a34d76b">
+  <script>(() => {
+  const mode = new URLSearchParams(location.search).get('touch');
+  window.tr2Touch = mode === '1' || (mode !== '0' && (
+    matchMedia('(pointer:coarse)').matches ||
+    (navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|Macintosh/i.test(navigator.userAgent))
+  ));
+  if (window.tr2Touch) document.documentElement.classList.add('touch');
+})();</script>
+  <script src="assets/launcher.js?v=50b316027f0e" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="phone" viewBox="0 0 24 24">
+      <rect x="5.5" y="2" width="13" height="20" rx="2.6"/>
+      <path d="M10 5h4M11 19h2"/>
+    </symbol>
+    <symbol id="touch" viewBox="0 0 24 24">
+      <path d="M7.5 12V6a1.6 1.6 0 0 1 3.2 0v5l1-1a1.7 1.7 0 0 1 2.4 0l1 1a1.7 1.7 0 0 1 2.5.2l.6 1a1.8 1.8 0 0 1 2.5 1.7l-.5 4a4 4 0 0 1-4 3.5h-5a4 4 0 0 1-3.1-1.6L3.8 14a1.6 1.6 0 0 1 2.4-2l1.3 1.1zM4 8a5.6 5.6 0 1 1 10.4-2"/>
+    </symbol>
     <symbol id="keyboard" viewBox="0 0 24 24">
       <rect x="1.5" y="5" width="21" height="14" rx="2" />
       <path d="M5 9h.2M8.5 9h.2M12 9h.2M15.5 9h.2M19 9h.2M5 12h.2M8.5 12h.2M12 12h.2M15.5 12h.2M19 12h.2M8 15.3h8" />
@@ -49,6 +68,7 @@
     <header>
       <span class="insignia"><img src="assets/crest.svg" width="48" height="48" alt=""><span>Verzia 0.3.5</span></span>
       <nav aria-label="Pomoc">
+        <button data-dialog="phone-link" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#phone"/></svg>Hrať na mobile</button>
         <button data-dialog="controls" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#keyboard"/></svg>Ovládanie</button>
         <button data-dialog="install" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg>Inštalácia na Macu</button>
       </nav>
@@ -59,7 +79,7 @@
       <div class="actions">
         <a class="action launch" href="play/">
           <svg aria-hidden="true"><use href="#play"/></svg>
-          <span>Hrať v prehliadači<small>Klávesnica a myš</small></span>
+          <span>Hrať v prehliadači<small><span class="desktop-hint">Klávesnica a myš</span><span class="touch-hint">Dotykové ovládanie</span></small></span>
         </a>
         <a class="action mac" href="https://github.com/mirec188/total-royal-2/releases/download/v0.3.5/Total-Royal-2-0.3.5-macOS-universal.zip" download="Total-Royal-2-0.3.5-macOS-universal.zip">
           <svg aria-hidden="true"><use href="#mac"/></svg>
@@ -80,12 +100,39 @@
       <a class="credits" href="LICENCIE.txt">Licencie</a>
     </footer>
   </div>
+  <dialog id="phone-link" aria-labelledby="phone-title">
+    <div class="dialog-head">
+      <h2 id="phone-title">Hrať na mobile</h2>
+      <button type="button" class="close" aria-label="Zavrieť" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p>Namier fotoaparát telefónu na kód. Hra sa otvorí priamo v prehliadači.</p>
+    <a href="https://mirec188.github.io/total-royal-2/play/"><img src="assets/mobile-qr.png" width="246" height="246" alt="QR kód na spustenie Total Royal 2 v prehliadači"></a>
+    <p class="tip">Ľavým palcom ovládaš ťah. Pravým drž oranžový kruh a potiahnutím mier. Na šírku máš väčší rozhľad.</p>
+  </dialog>
   <dialog id="controls" aria-labelledby="controls-title">
     <div class="dialog-head">
       <h2 id="controls-title">Ovládanie</h2>
       <button type="button" class="close" aria-label="Zavrieť" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <div class="keys">
+    <div class="input-modes" role="group" aria-label="Spôsob ovládania">
+      <button type="button" aria-controls="touch-help" aria-pressed="false" data-input="touch"><svg aria-hidden="true"><use href="#touch"/></svg>Dotyk</button>
+      <button type="button" aria-controls="key-help" aria-pressed="true" data-input="keyboard"><svg aria-hidden="true"><use href="#keyboard"/></svg>Klávesnica a myš</button>
+    </div>
+    <div class="keys fingers" id="touch-help" hidden>
+      <dl>
+        <dt>Ľavá páčka</dt><dd>Hore zrýchliš, úplne hore zapneš turbo. Potiahni do strán alebo dole na brzdenie a cúvanie.</dd>
+        <dt>Mierenie</dt><dd>Ťahaj po výhľade. Čím ďalej posunieš prst, tým rýchlejšie sa loď otočí.</dd>
+        <dt>Paľba</dt><dd>Drž oranžový kruh a súčasne ním mier. Môžeš aj ťažiť zlato.</dd>
+        <dt>Úhyb a obrat</dt><dd>Úhyb sleduje smer ľavej páčky. Obrat otočí loď o 180°.</dd>
+      </dl>
+      <dl>
+        <dt>Bariéra</dt><dd>Krátko blokuje zásahy aj tvoju paľbu.</dd>
+        <dt>Impulz</dt><dd>Silný zásah za 34 % energie. Krúžok ukazuje čas do ďalšieho použitia.</dd>
+        <dt>Artefakty</dt><dd>Ťukni na kosoštvorec vľavo hore a preleť cez označený cieľ.</dd>
+        <dt>Energia</dt><dd>Ťuknutím na „Vyvážené“ prepínaš prioritu medzi pohonom, štítom a chladením.</dd>
+      </dl>
+    </div>
+    <div class="keys" id="key-help">
       <dl>
         <dt>Spustiť súboj</dt><dd><kbd>Enter</kbd></dd>
         <dt>Voľný let v menu</dt><dd><kbd>V</kbd></dd>
@@ -109,6 +156,7 @@
         <dt>Pauza</dt><dd><kbd>P</kbd> <kbd>Esc</kbd></dd>
       </dl>
     </div>
+    <a class="other-mode" href="play/?touch=1" hidden>Hrať s dotykovým ovládaním</a>
     <p class="tip">Na prvý let skús zamieriť do otvoru v asteroide vľavo. Preleť cez fialovú Plazmu a na chvíľu zosilníš paľbu.</p>
   </dialog>
   <dialog id="install" aria-labelledby="install-title">

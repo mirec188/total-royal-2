@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#040c19">
   <title>Hrať – Total Royal 2</title>
+  <link rel="manifest" href="../game.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Total Royal 2">
   <link rel="icon" href="index.icon.png" type="image/png">
   <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
   <style>
     @font-face { font-family: Barlow; src: url(../assets/BarlowSemiCondensed-SemiBold.ttf) }
     * { box-sizing:border-box }
     body { margin:0; overflow:hidden; background:#040c19; color:#f5faff; font:1.125rem/1.5 Barlow,system-ui,sans-serif; touch-action:none }
-    canvas { display:block; margin:0; outline:0 }
+    html,body { overscroll-behavior:none; height:100% }
+    canvas { display:block; margin:0; outline:0; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
+    #screen { position:fixed; inset:0 }
+    .touch #screen { inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0) }
+    .touch canvas { width:100%; height:100% }
+    #tip { max-width:24rem; color:#7decff; margin:0 0 1.4rem; font-size:1rem }
+    @media (max-height:450px) { #status { padding:1rem } #status img { width:40vw; max-height:27vh; margin-bottom:1rem } #label,#tip { margin:.6rem 0 } }
     #status { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center;
               text-align:center; padding:2rem; background:radial-gradient(ellipse at 50% 62%,#12253a,#030812 72%) }
     img { width:min(80vw,28rem); height:auto; margin:0 0 2.5rem }
@@ -25,21 +34,52 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas" tabindex="0" aria-label="Total Royal 2"></canvas>
+  <div id="screen"><canvas id="canvas" tabindex="0" role="application" aria-label="Total Royal 2"></canvas></div>
   <div id="status">
     <img alt="Total Royal 2" width="1360" height="420" src="../assets/logo.svg">
     <progress id="progress" aria-label="Načítanie hry" hidden></progress>
     <p id="label" role="status">Načítavam hru…</p>
+    <p id="tip" hidden>Ľavým palcom ovládaš ťah. Pravým drž oranžový kruh a potiahnutím mier.</p>
     <noscript>Na spustenie hry potrebuješ JavaScript.</noscript>
     <a href="../">Späť na úvod</a>
   </div>
   <script src="index.js"></script>
   <script>
     'use strict';
-    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3061896,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3098248,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
     const label = document.getElementById('label');
     const bar = document.getElementById('progress');
     const overlay = document.getElementById('status');
+    const canvas = document.getElementById('canvas');
+    const screenBox = document.getElementById('screen');
+    (() => {
+  const mode = new URLSearchParams(location.search).get('touch');
+  window.tr2Touch = mode === '1' || (mode !== '0' && (
+    matchMedia('(pointer:coarse)').matches ||
+    (navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|Macintosh/i.test(navigator.userAgent))
+  ));
+  if (window.tr2Touch) document.documentElement.classList.add('touch');
+})();
+    if (window.tr2Touch) {
+      document.getElementById('tip').hidden = false;
+      // Godot reads this backing size, including after a browser toolbar or rotation change.
+      config.canvasResizePolicy = 0;
+      const resize = () => {
+        const w = screenBox.clientWidth, h = screenBox.clientHeight;
+        if (!w || !h) return;
+        window.tr2Width = w;
+        window.tr2Height = h;
+        const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1400000 / (w*h)));
+        if (canvas.width !== Math.round(w * ratio)) canvas.width = Math.round(w * ratio);
+        if (canvas.height !== Math.round(h * ratio)) canvas.height = Math.round(h * ratio);
+      };
+      new ResizeObserver(resize).observe(screenBox);
+      resize();
+      const interrupt = () => window.dispatchEvent(new Event('tr2interrupt'));
+      canvas.addEventListener('touchcancel', interrupt, true);
+      window.addEventListener('pagehide', interrupt);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
+    }
     async function boot() {
       if (!window.Engine) {
         label.textContent = 'Herný modul sa nenačítal. Skontroluj pripojenie a obnov stránku.';
@@ -50,20 +90,24 @@
         label.textContent = 'Hra potrebuje WebGL 2 a WebAssembly. Skús iný prehliadač alebo verziu pre Mac.';
         return;
       }
+      // Keep the virtual filename stable while allowing browsers to cache each game revision.
+      const pack = 'index.pck?v=d966eeb2cf4f';
+      config.fileSizes[pack] = config.fileSizes['index.pck'];
+      config.args = ['--main-pack', 'index.pck', ...config.args];
+      config.onProgress = (current,total) => {
+        if (current > 0 && total > 0) {
+          bar.max = total;
+          bar.value = current;
+          const percent = Math.floor(100 * current / total);
+          label.textContent = percent >= 100 ? 'Spúšťam hru…' : 'Načítavam hru · ' + percent + ' %';
+        } else {
+          bar.removeAttribute('value');
+        }
+      };
       const engine = new Engine(config);
       bar.hidden = false;
-      await engine.startGame({
-        onProgress(current,total) {
-          if (current > 0 && total > 0) {
-            bar.max = total;
-            bar.value = current;
-            const percent = Math.floor(100 * current / total);
-            label.textContent = percent >= 100 ? 'Spúšťam hru…' : 'Načítavam hru · ' + percent + ' %';
-          } else {
-            bar.removeAttribute('value');
-          }
-        }
-      });
+      await Promise.all([engine.init(config.executable), engine.preloadFile(pack, 'index.pck')]);
+      await engine.start();
       overlay.remove();
       document.getElementById('canvas').focus();
     }
