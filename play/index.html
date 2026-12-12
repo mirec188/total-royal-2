@@ -46,7 +46,7 @@
   <script src="index.js"></script>
   <script>
     'use strict';
-    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3100056,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3102024,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
     const label = document.getElementById('label');
     const bar = document.getElementById('progress');
     const overlay = document.getElementById('status');
@@ -60,6 +60,25 @@
   ));
   if (window.tr2Touch) document.documentElement.classList.add('touch');
 })();
+    // Engine.start() resolves before Godot draws the first frame. Keep the loader
+// on top until the real menu has replaced the hidden flight preview.
+async function startWithPreflight(start, progress = () => {}) {
+  let ready = false;
+  window.tr2Loading = stage => {
+    ready = stage === 'ready';
+    progress(stage);
+  };
+  try {
+    await start();
+    // Count browser frames, not wall time. Background tabs can suspend drawing.
+    for (let frames = 0; !ready; frames++) {
+      if (frames >= 240) throw new Error('Príprava grafiky sa nedokončila. Obnov stránku.');
+      await new Promise(requestAnimationFrame);
+    }
+  } finally {
+    delete window.tr2Loading;
+  }
+}
     if (window.tr2Touch) {
       document.getElementById('tip').hidden = false;
       // Godot reads this backing size, including after a browser toolbar or rotation change.
@@ -91,15 +110,16 @@
         return;
       }
       // Keep the virtual filename stable while allowing browsers to cache each game revision.
-      const pack = 'index.pck?v=87bef157fa51';
+      const pack = 'index.pck?v=0e5f7695ccb3';
       config.fileSizes[pack] = config.fileSizes['index.pck'];
       config.args = ['--main-pack', 'index.pck', ...config.args];
+      let loadingFiles = true;
       config.onProgress = (current,total) => {
+        if (!loadingFiles) return;
         if (current > 0 && total > 0) {
-          bar.max = total;
-          bar.value = current;
-          const percent = Math.floor(100 * current / total);
-          label.textContent = percent >= 100 ? 'Spúšťam hru…' : 'Načítavam hru · ' + percent + ' %';
+          bar.max = 100;
+          bar.value = 80 * current / total;
+          label.textContent = 'Načítavam hru · ' + Math.floor(bar.value) + ' %';
         } else {
           bar.removeAttribute('value');
         }
@@ -107,9 +127,21 @@
       const engine = new Engine(config);
       bar.hidden = false;
       await Promise.all([engine.init(config.executable), engine.preloadFile(pack, 'index.pck')]);
-      await engine.start();
+      loadingFiles = false;
+      bar.max = 100;
+      bar.value = 80;
+      label.textContent = 'Spúšťam hru…';
+      await startWithPreflight(() => engine.start(), stage => {
+        if (stage === 'ready') {
+          bar.value = 100;
+        } else {
+          const cockpit = stage === 'cockpit';
+          bar.value = cockpit ? 86 : 93;
+          label.textContent = cockpit ? 'Pripravujem kokpit…' : 'Pripravujem efekty…';
+        }
+      });
       overlay.remove();
-      document.getElementById('canvas').focus();
+      canvas.focus();
     }
     boot().catch(err => {
       console.error(err);
