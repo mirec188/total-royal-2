@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040c19">
+  <title>Hrať – Total Royal 2</title>
+  <link rel="icon" href="index.icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+  <style>
+    @font-face { font-family: Barlow; src: url(../assets/BarlowSemiCondensed-SemiBold.ttf) }
+    * { box-sizing:border-box }
+    body { margin:0; overflow:hidden; background:#040c19; color:#f5faff; font:1.125rem/1.5 Barlow,system-ui,sans-serif; touch-action:none }
+    canvas { display:block; margin:0; outline:0 }
+    #status { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center;
+              text-align:center; padding:2rem; background:radial-gradient(ellipse at 50% 62%,#12253a,#030812 72%) }
+    img { width:min(80vw,28rem); height:auto; margin:0 0 2.5rem }
+    progress { width:min(72vw,24rem); height:.4rem; border:0; accent-color:#ff8c43; background-color:#243649 }
+    progress::-webkit-progress-bar { background-color:#243649 }
+    progress::-webkit-progress-value { background-color:#ff8c43 }
+    progress::-moz-progress-bar { background-color:#ff8c43 }
+    p { max-width:32rem }
+    a { color:#82dbff; text-underline-offset:.2em }
+    #label { margin:.85rem 0 1.65rem; color:#c2d6ec }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Total Royal 2"></canvas>
+  <div id="status">
+    <img alt="Total Royal 2" width="1360" height="420" src="../assets/logo.svg">
+    <progress id="progress" aria-label="Načítanie hry" hidden></progress>
+    <p id="label" role="status">Načítavam hru…</p>
+    <noscript>Na spustenie hry potrebuješ JavaScript.</noscript>
+    <a href="../">Späť na úvod</a>
+  </div>
+  <script src="index.js"></script>
+  <script>
+    'use strict';
+    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3061896,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const label = document.getElementById('label');
+    const bar = document.getElementById('progress');
+    const overlay = document.getElementById('status');
+    async function boot() {
+      if (!window.Engine) {
+        label.textContent = 'Herný modul sa nenačítal. Skontroluj pripojenie a obnov stránku.';
+        return;
+      }
+      const missing = Engine.getMissingFeatures({threads:false});
+      if (missing.length) {
+        label.textContent = 'Hra potrebuje WebGL 2 a WebAssembly. Skús iný prehliadač alebo verziu pre Mac.';
+        return;
+      }
+      const engine = new Engine(config);
+      bar.hidden = false;
+      await engine.startGame({
+        onProgress(current,total) {
+          if (current > 0 && total > 0) {
+            bar.max = total;
+            bar.value = current;
+            const percent = Math.floor(100 * current / total);
+            label.textContent = percent >= 100 ? 'Spúšťam hru…' : 'Načítavam hru · ' + percent + ' %';
+          } else {
+            bar.removeAttribute('value');
+          }
+        }
+      });
+      overlay.remove();
+      document.getElementById('canvas').focus();
+    }
+    boot().catch(err => {
+      console.error(err);
+      bar.hidden = true;
+      label.textContent = 'Hru sa nepodarilo spustiť. Skontroluj pripojenie a podporu WebGL 2, potom obnov stránku.';
+    });
+  </script>
+</body>
+</html>

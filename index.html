@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040c19">
+  <title>Total Royal 2 – Vesmírny súboj pre prehliadač a Mac</title>
+  <meta name="description" content="Pilotuj stíhačku v otvorenom vesmíre. Zbieraj artefakty, vyhni sa paľbe a získaj 10 fragov skôr ako súper. Hraj v prehliadači alebo si stiahni verziu pre Mac.">
+  <link rel="canonical" href="https://mirec188.github.io/total-royal-2/">
+  <meta property="og:url" content="https://mirec188.github.io/total-royal-2/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sk_SK">
+  <meta property="og:title" content="Total Royal 2">
+  <meta property="og:description" content="Vesmírny súboj 1 na 1 proti AI. Vyhráva prvý s 10 fragmi.">
+  <meta property="og:image" content="https://mirec188.github.io/total-royal-2/assets/preview.jpg">
+  <meta property="og:image:alt" content="Stíhačka Kestrel nad planétou v páse asteroidov">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/orbit.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/launcher.css">
+  <script src="assets/launcher.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="keyboard" viewBox="0 0 24 24">
+      <rect x="1.5" y="5" width="21" height="14" rx="2" />
+      <path d="M5 9h.2M8.5 9h.2M12 9h.2M15.5 9h.2M19 9h.2M5 12h.2M8.5 12h.2M12 12h.2M15.5 12h.2M19 12h.2M8 15.3h8" />
+    </symbol>
+    <symbol id="info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 7.3v.2M10.8 11h1.3v5.5h1.2" stroke-width="2.1"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M4.6 3.64c0-1.42 1.46-2.22 2.7-1.5l13.8 8.38a1.76 1.76 0 0 1 0 2.96L7.3 21.86c-1.24.72-2.7-.08-2.7-1.5z"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24">
+      <rect x="1.5" y="3" width="21" height="15.2" rx="2" />
+      <path d="M2 14.8h20M10.2 18.5l-.8 3m4.4-3 .8 3M7 21.5h10"/>
+    </symbol>
+    <symbol id="photos" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9.5" r="1.8"/>
+      <path d="M4 19l5.5-5.5 3.2 3.2m-1.4-1.4 5.2-5.2 5 5"/>
+    </symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </svg>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="deck">
+    <header>
+      <span class="insignia"><img src="assets/crest.svg" width="48" height="48" alt=""><span>Verzia 0.3.5</span></span>
+      <nav aria-label="Pomoc">
+        <button data-dialog="controls" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#keyboard"/></svg>Ovládanie</button>
+        <button data-dialog="install" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg>Inštalácia na Macu</button>
+      </nav>
+    </header>
+    <main>
+      <h1><img class="logo" src="assets/logo.svg" alt="Total Royal 2" width="1360" height="420" fetchpriority="high"></h1>
+      <p class="pitch">Vesmírny súboj 1 na 1 proti AI.<br>Získaj 10 fragov skôr ako súper.</p>
+      <div class="actions">
+        <a class="action launch" href="play/">
+          <svg aria-hidden="true"><use href="#play"/></svg>
+          <span>Hrať v prehliadači<small>Klávesnica a myš</small></span>
+        </a>
+        <a class="action mac" href="https://github.com/mirec188/total-royal-2/releases/download/v0.3.5/Total-Royal-2-0.3.5-macOS-universal.zip" download="Total-Royal-2-0.3.5-macOS-universal.zip">
+          <svg aria-hidden="true"><use href="#mac"/></svg>
+          <span>Stiahnuť pre Mac<small>Apple Silicon aj Intel · ZIP · 62 MB</small></span>
+        </a>
+      </div>
+    </main>
+    <footer>
+      <section aria-labelledby="gallery-title">
+        <h2 id="gallery-title"><svg aria-hidden="true"><use href="#photos"/></svg>Zábery z hry</h2>
+        <div class="shots">
+          <button data-shot="duel" aria-haspopup="dialog"><img src="assets/duel-sm.webp" width="352" height="198" alt="Súboj z kokpitu"></button>
+          <button data-shot="arch" aria-haspopup="dialog"><img src="assets/arch-sm.webp" width="352" height="198" alt="Prelet cez asteroid"></button>
+          <button data-shot="shield" aria-haspopup="dialog"><img src="assets/shield-sm.webp" width="352" height="198" alt="Aktívna bariéra"></button>
+          <button data-shot="hangar" aria-haspopup="dialog"><img src="assets/hangar-sm.webp" width="352" height="198" alt="Výber štítu v hangári"></button>
+        </div>
+      </section>
+      <a class="credits" href="LICENCIE.txt">Licencie</a>
+    </footer>
+  </div>
+  <dialog id="controls" aria-labelledby="controls-title">
+    <div class="dialog-head">
+      <h2 id="controls-title">Ovládanie</h2>
+      <button type="button" class="close" aria-label="Zavrieť" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="keys">
+      <dl>
+        <dt>Spustiť súboj</dt><dd><kbd>Enter</kbd></dd>
+        <dt>Voľný let v menu</dt><dd><kbd>V</kbd></dd>
+        <dt>Smer letu</dt><dd>Myš alebo šípky</dd>
+        <dt>Zrýchliť / cúvať</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>
+        <dt>Do strán</dt><dd><kbd>A</kbd> <kbd>D</kbd></dd>
+        <dt>Stúpať / klesať</dt><dd><kbd>R</kbd> <kbd>C</kbd></dd>
+        <dt>Rotácia</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
+        <dt>Turbo / brzda</dt><dd><kbd>Shift</kbd> <kbd>Medzerník</kbd></dd>
+        <dt>Voľný pohľad</dt><dd><kbd>Alt</kbd> + myš</dd>
+      </dl>
+      <dl>
+        <dt>Paľba a ťažba</dt><dd>Ľavé tlačidlo / <kbd>X</kbd></dd>
+        <dt>Impulz</dt><dd>Pravé tlačidlo / <kbd>B</kbd></dd>
+        <dt>Úhyb</dt><dd>Smer + <kbd>Z</kbd></dd>
+        <dt>Obrat o 180°</dt><dd><kbd>G</kbd></dd>
+        <dt>Bariéra počas letu</dt><dd><kbd>V</kbd></dd>
+        <dt>Vybrať artefakt</dt><dd><kbd>T</kbd></dd>
+        <dt>Letová asistencia</dt><dd><kbd>F</kbd></dd>
+        <dt>Hangár v menu</dt><dd><kbd>H</kbd></dd>
+        <dt>Pauza</dt><dd><kbd>P</kbd> <kbd>Esc</kbd></dd>
+      </dl>
+    </div>
+    <p class="tip">Na prvý let skús zamieriť do otvoru v asteroide vľavo. Preleť cez fialovú Plazmu a na chvíľu zosilníš paľbu.</p>
+  </dialog>
+  <dialog id="install" aria-labelledby="install-title">
+    <div class="dialog-head">
+      <h2 id="install-title">Inštalácia na Macu</h2>
+      <button type="button" class="close" aria-label="Zavrieť" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p>Univerzálna aplikácia pre Apple Silicon (macOS 13 a novší) a Intel (macOS 11 a novší).</p>
+    <p>Rozbaľ ZIP, presuň <strong>Total Royal 2</strong> do priečinka Aplikácie a otvor hru.</p>
+    <p>Táto verzia nemá podpis Developer ID ani overenie od Apple. Ak macOS zablokuje otvorenie, môžeš <a href="play/">hrať priamo v prehliadači</a>.</p>
+    <p class="tip">Postup a výbava sa ukladajú zvlášť v prehliadači a v aplikácii.</p>
+    <div class="references">
+      <a href="https://support.apple.com/sk-sk/102445" rel="noreferrer">Bezpečné otváranie apiek</a>
+      <a href="https://github.com/mirec188/total-royal-2/releases/download/v0.3.5/Total-Royal-2-0.3.5-macOS-universal.zip.sha256">Kontrolný súčet SHA-256</a>
+    </div>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="caption">
+    <div class="dialog-head">
+      <h2 id="caption" aria-live="polite"></h2>
+      <button type="button" class="close" aria-label="Zavrieť" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <img id="shot" alt="" width="1600" height="900">
+    <div class="pagination">
+      <button id="prev" type="button" aria-label="Predošlý záber"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      <span id="counter"></span>
+      <button id="forward" type="button" aria-label="Ďalší záber"><svg aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
