@@ -46,7 +46,7 @@
   <script src="index.js"></script>
   <script>
     'use strict';
-    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3098248,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3100056,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
     const label = document.getElementById('label');
     const bar = document.getElementById('progress');
     const overlay = document.getElementById('status');
@@ -91,7 +91,7 @@
         return;
       }
       // Keep the virtual filename stable while allowing browsers to cache each game revision.
-      const pack = 'index.pck?v=d966eeb2cf4f';
+      const pack = 'index.pck?v=87bef157fa51';
       config.fileSizes[pack] = config.fileSizes['index.pck'];
       config.args = ['--main-pack', 'index.pck', ...config.args];
       config.onProgress = (current,total) => {
